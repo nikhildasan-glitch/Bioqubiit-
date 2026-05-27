@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171614">
+    <title>Autozen ERP | Intelligent Operations</title>
+    <link rel="stylesheet" href="./styles.css?v=5">
+    <script src="./app.js?v=5" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="Autozen ERP home">
+          <span class="brand-name">BioQubiit</span>
+          <span class="brand-rule"><span></span>AUTOZEN<span></span></span>
+        </a>
+        <div class="workspace">
+          <p class="eyebrow">Workspace</p>
+          <div class="workspace-row">
+            <span class="workspace-mark">A</span>
+            <div>
+              <strong>Autozen ERP</strong>
+              <span>Global operations</span>
+            </div>
+          </div>
+        </div>
+        <nav class="nav-list" id="module-nav">
+          <button class="nav-link active" data-view="dashboard">
+            <span class="nav-icon">CC</span>Command Center
+          </button>
+          <button class="nav-link" data-view="automation">
+            <span class="nav-icon">AU</span>Automation
+            <span class="nav-pill">12</span>
+          </button>
+          <button class="nav-link" data-view="crm">
+            <span class="nav-icon">CR</span>CRM & Sales
+          </button>
+          <button class="nav-link" data-view="people">
+            <span class="nav-icon">HR</span>Talent & HR
+          </button>
+          <button class="nav-link" data-view="finance">
+            <span class="nav-icon">FI</span>Finance
+          </button>
+          <button class="nav-link" data-view="analytics">
+            <span class="nav-icon">AN</span>Analytics
+          </button>
+          <button class="nav-link" data-view="chat">
+            <span class="nav-icon">CH</span>Org Chat
+            <span class="nav-pill">4</span>
+          </button>
+          <button class="nav-link admin-link" data-view="access">
+            <span class="nav-icon">AC</span>Access Control
+          </button>
+        </nav>
+        <div class="sidebar-promo">
+          <p class="eyebrow">AI Capacity</p>
+          <strong>75% adopted</strong>
+          <p>across core systems</p>
+          <div class="progress"><span style="width: 75%"></span></div>
+          <button class="text-btn" data-action="optimise">Optimise flows -&gt;</button>
+        </div>
+        <button class="user-card" id="account-menu-trigger" aria-label="Open account settings" aria-expanded="false">
+          <span class="avatar">NK</span>
+          <div>
+            <strong id="profile-name">Nikhil</strong>
+            <span id="profile-role">Administrator</span>
+          </div>
+          <span class="account-arrow">^</span>
+        </button>
+        <section class="account-panel hidden" id="account-panel" aria-label="Account settings">
+          <p class="eyebrow">ACCOUNT & ACCESS</p>
+          <strong id="account-email">nikhil@bioqubiitautozen.io</strong>
+          <label for="role-select">Change role</label>
+          <select id="role-select">
+            <option value="admin">Administrator</option>
+            <option value="operations">Operations Manager</option>
+            <option value="sales">Sales Manager</option>
+            <option value="employee">Employee</option>
+          </select>
+          <button class="logout-btn" id="logout-button">Log out</button>
+        </section>
+      </aside>
+
+      <section class="application">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">Menu</button>
+          <label class="search-box">
+            <span aria-hidden="true">/</span>
+            <input id="search" type="search" placeholder="Search workflows, people or invoices" autocomplete="off">
+          </label>
+          <div class="topbar-actions">
+            <span class="live-chip"><i></i>Live systems</span>
+            <button class="icon-btn" aria-label="Notifications">!<span class="dot"></span></button>
+            <button class="primary-btn" id="open-deploy">+ Deploy workflow</button>
+          </div>
+        </header>
+
+        <main class="content" id="content" tabindex="-1"></main>
+      </section>
+    </div>
+
+    <section class="auth-screen hidden" id="auth-screen" aria-label="Login">
+      <div class="login-card">
+        <a class="brand" href="#" aria-label="Autozen ERP login">
+          <span class="brand-name">BioQubiit</span>
+          <span class="brand-rule"><span></span>AUTOZEN<span></span></span>
+        </a>
+        <p class="eyebrow">SECURE ERP WORKSPACE</p>
+        <h1>Log in to Autozen ERP</h1>
+        <p class="login-copy">Access operations, insights, and organization messaging.</p>
+        <form id="login-form">
+          <label>
+            Work email
+            <input name="email" type="email" required value="nikhil@bioqubiitautozen.io">
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" required placeholder="Enter password">
+          </label>
+          <label>
+            Sign in as
+            <select name="role">
+              <option value="admin">Administrator</option>
+              <option value="operations">Operations Manager</option>
+              <option value="sales">Sales Manager</option>
+              <option value="employee">Employee</option>
+            </select>
+          </label>
+          <button class="primary-btn wide" type="submit">Log in</button>
+        </form>
+        <p class="login-note">Demo workspace: use any password to preview role permissions.</p>
+      </div>
+    </section>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="close-modal" aria-label="Close">x</button>
+        <p class="eyebrow">AUTOMATION LAUNCHPAD</p>
+        <h2 id="modal-title">Deploy a new workflow</h2>
+        <form id="deploy-form">
+          <label>
+            Workflow name
+            <input required placeholder="e.g. Vendor invoice validation">
+          </label>
+          <label>
+            Operational area
+            <select>
+              <option>Finance</option>
+              <option>CRM</option>
+              <option>Talent & HR</option>
+              <option>Service Operations</option>
+            </select>
+          </label>
+          <label>
+            AI confidence threshold
+            <input type="range" min="70" max="99" value="92">
+          </label>
+          <button class="primary-btn wide" type="submit">Queue deployment</button>
+        </form>
+      </section>
+    </div>
+    <div class="toast hidden" id="toast" role="status"></div>
+  </body>
+</html>
